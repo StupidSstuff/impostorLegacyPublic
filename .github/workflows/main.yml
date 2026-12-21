@@ -32,17 +32,18 @@ jobs:
           haxelib setup C:/haxelib
           haxelib install hxpkg
           haxelib run hxpkg install
-          haxelib remove hxcpp 2>$null
           $hxcppPath = "$env:RUNNER_TEMP/hxcpp"
+          $hxcppZip = "$env:RUNNER_TEMP/hxcpp.zip"
           if (Test-Path $hxcppPath) { Remove-Item -LiteralPath $hxcppPath -Recurse -Force }
-          git clone https://github.com/FunkinCrew/hxcpp $hxcppPath
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git -C $hxcppPath checkout bfe01edc20cdc54fe7f54f1f2124b8959646144c
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Invoke-WebRequest -Uri "https://github.com/FunkinCrew/hxcpp/archive/bfe01edc20cdc54fe7f54f1f2124b8959646144c.zip" -OutFile $hxcppZip
+          Expand-Archive -LiteralPath $hxcppZip -DestinationPath "$env:RUNNER_TEMP/hxcpp-source" -Force
+          $sourceFolder = Get-ChildItem "$env:RUNNER_TEMP/hxcpp-source" -Directory | Select-Object -First 1
+          Move-Item -LiteralPath $sourceFolder.FullName -Destination $hxcppPath
           haxelib dev hxcpp $hxcppPath
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           haxelib list
           haxelib path hxcpp
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Lime native library
         run: haxelib run lime rebuild cpp

@@ -41,6 +41,10 @@ jobs:
           Move-Item -LiteralPath $sourceFolder.FullName -Destination $hxcppPath
           haxelib dev hxcpp $hxcppPath
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location "$hxcppPath/tools/hxcpp"
+          haxe compile.hxml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
           haxelib list
           haxelib path hxcpp
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

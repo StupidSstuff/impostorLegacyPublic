@@ -49,6 +49,12 @@ jobs:
           haxelib path hxcpp
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Initialize Lime native dependencies
+        shell: pwsh
+        run: |
+          git -C .haxelib/lime/git submodule update --init --recursive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Build Lime native library
         run: haxelib run lime rebuild cpp
 

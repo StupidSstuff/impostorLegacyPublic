@@ -35,11 +35,6 @@
                 "version": "1.2.4"
             },
             {
-                "name": "hxcpp",
-                "link": "https://github.com/FunkinCrew/hxcpp",
-                "branch": "bfe01edc20cdc54fe7f54f1f2124b8959646144c"
-            },
-            {
                 "name": "hxvlc",
                 "version": "2.2.6"
             },

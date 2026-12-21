@@ -33,8 +33,14 @@ jobs:
           haxelib install hxpkg
           haxelib run hxpkg install
           haxelib remove hxcpp 2>$null
-          if (Test-Path "C:/haxelib/hxcpp") { Remove-Item -LiteralPath "C:/haxelib/hxcpp" -Recurse -Force }
-          haxelib git hxcpp https://github.com/FunkinCrew/hxcpp bfe01edc20cdc54fe7f54f1f2124b8959646144c
+          $hxcppPath = "$env:RUNNER_TEMP/hxcpp"
+          if (Test-Path $hxcppPath) { Remove-Item -LiteralPath $hxcppPath -Recurse -Force }
+          git clone https://github.com/FunkinCrew/hxcpp $hxcppPath
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $hxcppPath checkout bfe01edc20cdc54fe7f54f1f2124b8959646144c
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          haxelib dev hxcpp $hxcppPath
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           haxelib list
           haxelib path hxcpp
 

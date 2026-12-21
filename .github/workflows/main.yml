@@ -32,7 +32,11 @@ jobs:
           haxelib setup C:/haxelib
           haxelib install hxpkg
           haxelib run hxpkg install
+          haxelib remove hxcpp 2>$null
+          if (Test-Path "C:/haxelib/hxcpp") { Remove-Item -LiteralPath "C:/haxelib/hxcpp" -Recurse -Force }
           haxelib git hxcpp https://github.com/FunkinCrew/hxcpp bfe01edc20cdc54fe7f54f1f2124b8959646144c
+          haxelib list
+          haxelib path hxcpp
 
       - name: Build Lime native library
         run: haxelib run lime rebuild cpp
